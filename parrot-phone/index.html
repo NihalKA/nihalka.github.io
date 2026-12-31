@@ -57,6 +57,7 @@ button { font: 600 18px/1 Archivo, "Helvetica Neue", Arial, sans-serif; border: 
 </section>
 </main>
 <audio id="a" preload="auto"></audio>
+<script data-goatcounter="https://nihalka.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 const POST = "/writing/tinyasr-parrot-phone/";
 const ROUNDS = [[{"clip":"comma-0.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["one"],["small"],["comma"]]},{"clip":"comma-1.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["one"],["small"],["comment",1]]},{"clip":"comma-2.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["a",1],["very",1],["small"],["comic",1]]},{"clip":"comma-3.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["a",1],["very",1],["small"],["comet",1]]}],[{"clip":"soup-0.m4a","words":[["My"],["phone"],["fell"],["in"],["the"],["soup"],["during"],["the"],["video"],["call"]]},{"clip":"soup-1.m4a","words":[["My"],["friend",1],["fell"],["in"],["the"],["soup"],["during"],["the"],["video"],["call"]]},{"clip":"soup-2.m4a","words":[["My"],["friend",1],["fell"],["in"],["a",1],["soup"],["during"],["the"],["video"],["call"]]},{"clip":"soup-3.m4a","words":[["My"],["friend",1],["fell"],["in"],["the"],["soup"],["during"],["the"],["video"],["call"]]}],[{"clip":"dog-0.m4a","words":[["The"],["dog"],["ate"],["my"],["homework"],["and"],["then"],["my"],["shoes"]]},{"clip":"dog-1.m4a","words":[["Dog"],["at",1],["my"],["homework"],["and"],["then"],["my"],["shoes"]]},{"clip":"dog-2.m4a","words":[["Don't",1],["get",1],["my"],["homework"],["and"],["then"],["my"],["shoes"]]},{"clip":"dog-3.m4a","words":[["Go",1],["get",1],["my"],["homework"],["and"],["then"],["my"],["shoes"]]}],[{"clip":"plants-0.m4a","words":[["Please"],["water"],["the"],["plants"],["while"],["I"],["am"],["on"],["holiday"]]},{"clip":"plants-1.m4a","words":[["Please"],["water"],["the"],["plants"],["while"],["I"],["am"],["the",1],["holiday"]]},{"clip":"plants-2.m4a","words":[["Please"],["read",1],["it",1],["twice",1],["while"],["I"],["am"],["the",1],["holiday"]]},{"clip":"plants-3.m4a","words":[["Please"],["read",1],["it",1],["twice",1],["while"],["I"],["am"],["the",1],["holiday"]]}],[{"clip":"mug-0.m4a","words":[["The"],["password"],["is"],["written"],["under"],["the"],["coffee"],["mug"]]},{"clip":"mug-1.m4a","words":[["The"],["password"],["is"],["written"],["under"],["the"],["coffee"],["mug"]]},{"clip":"mug-2.m4a","words":[["The"],["password"],["is"],["written"],["under"],["copy",1],["mode",1]]},{"clip":"mug-3.m4a","words":[["The"],["password"],["is"],["written"],["under"],["copy",1],["mode",1]]}]];
@@ -69,7 +70,7 @@ if (location.search === "?embed") {   // the same page, shown inside a blog post
     if (window.frameElement) window.frameElement.style.height = tall + "px";
   }).observe(stage);
 }
-const $ = id => document.getElementById(id), a = $("a"), who = [...$("who").children]; let r = 0, run = 0, playing = false;
+const $ = id => document.getElementById(id), a = $("a"), who = [...$("who").children]; let r = 0, run = 0, playing = false, counted = false;
 if (POST) { $("post").hidden = false; $("post").querySelector("a").href = POST; }
 function show(s) {
   $("line").replaceChildren(...s.words.map(([w, fresh]) => { const e = document.createElement(fresh ? "mark" : "span"); e.textContent = w; return e; })); $("means").textContent = "";
@@ -86,7 +87,10 @@ async function play() {
 function stop() {   // silence now, and back to the start of this line
   run++; playing = false; a.pause(); who.forEach(w => w.className = ""); show(ROUNDS[r][0]); $("play").textContent = "Play with sound"; $("next").hidden = false;
 }
-$("play").onclick = () => playing ? stop() : play(); $("next").onclick = () => { r = (r + 1) % ROUNDS.length; play(); };
+function count() {   // one "pressed Play" per visit; inside a post, the post's own counter sends it
+  if (counted) return; try { const g = (window.frameElement ? parent : window).goatcounter; if (g && g.count) { g.count({ path: "play-parrot-phone", title: "Pressed Play: Parrot Phone", event: true }); counted = true; } } catch (e) {}
+}
+$("play").onclick = () => { if (playing) return stop(); play(); count(); }; $("next").onclick = () => { r = (r + 1) % ROUNDS.length; play(); };
 show(ROUNDS[0][0]);
 </script>
 </body>
