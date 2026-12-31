@@ -68,21 +68,24 @@ if (location.search === "?embed") {   // the same page, shown inside a blog post
     if (window.frameElement) window.frameElement.style.height = tall + "px";
   }).observe(stage);
 }
-const $ = id => document.getElementById(id), a = $("a"), who = [...$("who").children]; let r = 0, run = 0;
+const $ = id => document.getElementById(id), a = $("a"), who = [...$("who").children]; let r = 0, run = 0, playing = false;
 if (POST) { $("post").hidden = false; $("post").querySelector("a").href = POST; }
 function show(s) {
   $("line").replaceChildren(...s.words.map(([w, fresh]) => { const e = document.createElement(fresh ? "mark" : "span"); e.textContent = w; return e; })); $("means").textContent = "";
 }
 const speak = src => new Promise((ok, no) => { a.onended = ok; a.onerror = no; a.src = src; a.play().catch(no); });   // one player for all clips: phones allow it after the first tap
 async function play() {
-  const my = ++run, steps = ROUNDS[r]; $("next").hidden = true; $("play").textContent = "Start over"; who.forEach(w => w.className = "");
+  const my = ++run, steps = ROUNDS[r]; playing = true; $("next").hidden = true; $("play").textContent = "Stop"; who.forEach(w => w.className = "");
   try {
     for (const [i, s] of steps.entries()) { who.forEach((w, k) => w.className = k < i ? "done" : k === i ? "now" : ""); show(s); await speak(s.clip); if (my !== run) return; }
     $("means").textContent = `It started as: “${steps[0].words.join(" ")}.”`;
   } catch (e) { if (my !== run) return; $("means").textContent = "The sound did not play. Tap to try again."; }
-  who.forEach(w => w.className = "done"); $("play").textContent = "Play it again"; $("next").hidden = false;
+  playing = false; who.forEach(w => w.className = "done"); $("play").textContent = "Play it again"; $("next").hidden = false;
 }
-$("play").onclick = play; $("next").onclick = () => { r = (r + 1) % ROUNDS.length; play(); };
+function stop() {   // silence now, and back to the start of this line
+  run++; playing = false; a.pause(); who.forEach(w => w.className = ""); show(ROUNDS[r][0]); $("play").textContent = "Play with sound"; $("next").hidden = false;
+}
+$("play").onclick = () => playing ? stop() : play(); $("next").onclick = () => { r = (r + 1) % ROUNDS.length; play(); };
 show(ROUNDS[0][0]);
 </script>
 </body>
