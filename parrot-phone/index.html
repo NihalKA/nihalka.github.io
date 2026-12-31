@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parrot Phone: one line, three parrots, nobody hears it right</title>
+<meta name="description" content="A test of TinyASR, a tiny speech program: three parrots pass on one line, and each one mishears the last.">
+<meta property="og:title" content="Parrot Phone: nobody hears it right">
+<meta property="og:description" content="Three computer parrots pass on one line, and each one mishears the last.">
+<meta property="og:url" content="https://nihalka.com/parrot-phone/"><meta property="og:image" content="https://nihalka.com/parrot-phone/cover.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nihalka.com/parrot-phone/"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦜</text></svg>">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --sun: #ffb22e; --ink: #1c1826; --pad: clamp(20px, 4vw, 64px); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--sun); color: var(--ink); font: 400 18px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; min-height: 100svh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; } :focus-visible { outline: 3px solid; outline-offset: 4px; }
+nav { display: flex; gap: clamp(14px, 2.4vw, 36px); padding: 10px var(--pad) 0; } nav a { font-size: 16px; font-weight: 600; line-height: 44px; text-decoration: none; } nav a:first-child { margin-right: auto; } nav a:hover { text-decoration: underline; }
+h1 { font-size: 8.9vw; font-weight: 900; font-stretch: 125%; line-height: .8; letter-spacing: -.045em; text-transform: uppercase; white-space: nowrap; text-align: center; padding-top: .1em; }
+.lead { padding: clamp(14px, 2vw, 26px) var(--pad); font-size: clamp(20px, 2vw, 30px); font-weight: 700; line-height: 1.2; letter-spacing: -.018em; }
+.stage { flex: 1; background: var(--ink); color: #fff; padding: clamp(24px, 3vw, 44px) var(--pad) clamp(28px, 3.4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+li { border-top: 3px solid #fff4; padding-top: 12px; font-size: 16px; line-height: 1.3; color: #fffb; transition: border-color .2s; } li b { display: block; color: #fff; font-weight: 700; }
+li i { color: #fff; font-style: normal; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.2; display: block; } li.now { border-color: var(--sun); } li.now i { animation: hop .28s ease-in-out infinite alternate; } li.done { border-color: var(--sun); }
+#line { font-size: clamp(30px, 4.7vw, 76px); font-weight: 700; line-height: 1.3; min-height: 2.6em; display: flex; flex-wrap: wrap; align-content: center; gap: 0 .26em; }
+#line mark { background: var(--sun); color: var(--ink); padding: 0 .14em; animation: pop .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+#means { font-size: clamp(18px, 1.7vw, 26px); color: #fffc; min-height: 1.6em; margin-top: 12px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+button { font: 600 18px/1 Archivo, "Helvetica Neue", Arial, sans-serif; border: 0; background: var(--sun); color: var(--ink); min-height: 52px; padding: 0 24px; cursor: pointer; } button.text { background: none; color: #fff; padding: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.how { padding: clamp(36px, 5vw, 72px) var(--pad); display: grid; grid-template-columns: 5fr 7fr; gap: 16px 40px; } .how h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -.025em; } .how p { max-width: 58ch; } .how p + p { margin-top: 1em; }
+[hidden] { display: none !important; }
+.embed { min-height: 0; overflow: hidden; }
+.embed nav, .embed h1, .embed .lead, .embed .how { display: none; }
+@keyframes hop { to { transform: translateY(-8px) rotate(-6deg); } } @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+@media (max-width: 700px) { li { font-size: 13px; } li b { font-size: 14px; } .how { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<nav><a href="https://nihalka.com/">Nihal K A</a><a href="https://nihalka.com/#projects">Projects</a><a href="https://nihalka.com/writing/">Writing</a></nav>
+<main style="display:contents">
+<h1>Parrot Phone</h1>
+<p class="lead">I tested TinyASR, a tiny speech program, by making three parrots pass on a line.</p>
+<section class="stage" aria-label="The game">
+  <ol id="who"><li><i>💬</i><b>The line</b>said clearly</li><li><i>🦜</i><b>Mitthu</b>bad network</li><li><i>🦜</i><b>Kittu</b>in a hurry</li><li><i>🦜</i><b>Chikku</b>in traffic</li></ol>
+  <div aria-live="polite"><p id="line"></p><p id="means"></p></div>
+  <div class="row"><button id="play">Play with sound</button><button id="next" class="text" hidden>Another line</button></div>
+</section>
+<section class="how">
+  <h2>No one wrote these mistakes.</h2>
+  <div><p>A small AI voice says the line. A tiny speech program called TinyASR writes down what it hears, but I spoil the sound first: a cutting call, a rushed voice, or traffic. The next parrot repeats what was written.</p>
+  <p>With clean sound, TinyASR got all 88 of my test recordings right. With this trouble, and no picking, only 45 of 88 were still right after three parrots.</p>
+  <p>The rounds on this page are recorded, and picked because they are the funny ones. Each parrot gets up to five tries, and the words are exactly what the program heard.</p>
+  <p id="post" hidden><b><a>Read the full test, with numbers</a></b></p>
+  <p style="font-size:14px">Ears: <a href="https://github.com/dkaraush/tinyasr">TinyASR</a>. Voice: <a href="https://huggingface.co/KittenML/kitten-tts-2-pico">Kitten TTS 2 Pico</a>.</p></div>
+</section>
+</main>
+<audio id="a" preload="auto"></audio>
+<script>
+const POST = "/writing/tinyasr-parrot-phone/";
+const ROUNDS = [[{"clip":"comma-0.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["one"],["small"],["comma"]]},{"clip":"comma-1.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["one"],["small"],["comment",1]]},{"clip":"comma-2.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["a",1],["very",1],["small"],["comic",1]]},{"clip":"comma-3.m4a","words":[["The"],["whole"],["website"],["is"],["down"],["because"],["of"],["a",1],["very",1],["small"],["comet",1]]}],[{"clip":"soup-0.m4a","words":[["My"],["phone"],["fell"],["in"],["the"],["soup"],["during"],["the"],["video"],["call"]]},{"clip":"soup-1.m4a","words":[["My"],["friend",1],["fell"],["in"],["the"],["soup"],["during"],["the"],["video"],["call"]]},{"clip":"soup-2.m4a","words":[["My"],["friend",1],["fell"],["in"],["a",1],["soup"],["during"],["the"],["video"],["call"]]},{"clip":"soup-3.m4a","words":[["My"],["friend",1],["fell"],["in"],["the"],["soup"],["during"],["the"],["video"],["call"]]}],[{"clip":"dog-0.m4a","words":[["The"],["dog"],["ate"],["my"],["homework"],["and"],["then"],["my"],["shoes"]]},{"clip":"dog-1.m4a","words":[["Dog"],["at",1],["my"],["homework"],["and"],["then"],["my"],["shoes"]]},{"clip":"dog-2.m4a","words":[["Don't",1],["get",1],["my"],["homework"],["and"],["then"],["my"],["shoes"]]},{"clip":"dog-3.m4a","words":[["Go",1],["get",1],["my"],["homework"],["and"],["then"],["my"],["shoes"]]}],[{"clip":"plants-0.m4a","words":[["Please"],["water"],["the"],["plants"],["while"],["I"],["am"],["on"],["holiday"]]},{"clip":"plants-1.m4a","words":[["Please"],["water"],["the"],["plants"],["while"],["I"],["am"],["the",1],["holiday"]]},{"clip":"plants-2.m4a","words":[["Please"],["read",1],["it",1],["twice",1],["while"],["I"],["am"],["the",1],["holiday"]]},{"clip":"plants-3.m4a","words":[["Please"],["read",1],["it",1],["twice",1],["while"],["I"],["am"],["the",1],["holiday"]]}],[{"clip":"mug-0.m4a","words":[["The"],["password"],["is"],["written"],["under"],["the"],["coffee"],["mug"]]},{"clip":"mug-1.m4a","words":[["The"],["password"],["is"],["written"],["under"],["the"],["coffee"],["mug"]]},{"clip":"mug-2.m4a","words":[["The"],["password"],["is"],["written"],["under"],["copy",1],["mode",1]]},{"clip":"mug-3.m4a","words":[["The"],["password"],["is"],["written"],["under"],["copy",1],["mode",1]]}]];
+if (location.search === "?embed") {   // the same page, shown inside a blog post: make its frame exactly as tall as the game
+  document.body.className = "embed";
+  let wide = 0, tall = 0; const stage = document.querySelector(".stage");
+  new ResizeObserver(() => {
+    if (innerWidth !== wide) { wide = innerWidth; tall = 0; }
+    tall = Math.max(tall, Math.ceil(stage.getBoundingClientRect().height));   // only grows, so the page below does not jump between lines
+    if (window.frameElement) window.frameElement.style.height = tall + "px";
+  }).observe(stage);
+}
+const $ = id => document.getElementById(id), a = $("a"), who = [...$("who").children]; let r = 0, run = 0;
+if (POST) { $("post").hidden = false; $("post").querySelector("a").href = POST; }
+function show(s) {
+  $("line").replaceChildren(...s.words.map(([w, fresh]) => { const e = document.createElement(fresh ? "mark" : "span"); e.textContent = w; return e; })); $("means").textContent = "";
+}
+const speak = src => new Promise((ok, no) => { a.onended = ok; a.onerror = no; a.src = src; a.play().catch(no); });   // one player for all clips: phones allow it after the first tap
+async function play() {
+  const my = ++run, steps = ROUNDS[r]; $("next").hidden = true; $("play").textContent = "Start over"; who.forEach(w => w.className = "");
+  try {
+    for (const [i, s] of steps.entries()) { who.forEach((w, k) => w.className = k < i ? "done" : k === i ? "now" : ""); show(s); await speak(s.clip); if (my !== run) return; }
+    $("means").textContent = `It started as: “${steps[0].words.join(" ")}.”`;
+  } catch (e) { if (my !== run) return; $("means").textContent = "The sound did not play. Tap to try again."; }
+  who.forEach(w => w.className = "done"); $("play").textContent = "Play it again"; $("next").hidden = false;
+}
+$("play").onclick = play; $("next").onclick = () => { r = (r + 1) % ROUNDS.length; play(); };
+show(ROUNDS[0][0]);
+</script>
+</body>
+</html>
